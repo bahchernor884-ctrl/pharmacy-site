@@ -1,37 +1,49 @@
 # City Stars Pharmacy Website
 
-A responsive website for a local pharmacy in Kenema, Sierra Leone, built with plain HTML, CSS and JavaScript. Customers can browse products, search, build a cart and send their order to the pharmacy on WhatsApp.
+A responsive website for City Stars Pharmacy where customers can browse products, build a cart, order through WhatsApp, and leave reviews with star ratings.
 
-Live site: [https://bahchernor884-ctrl.github.io/pharmacy-site/]
+**Live site:** [https://bahchernor884-ctrl.github.io/pharmacy-site/]
 
 ## Features
-- Five pages: Home, About, Services, Products and Contact
-- Product cards with images, descriptions and prices
-- Live search that filters products as you type
-- Shopping cart with add, remove, item count and total
-- Cart is saved in the browser (localStorage), so it survives a refresh
-- "Send Order on WhatsApp" builds the order message automatically
-- Prescription-only medicines show a note instead of an order button
-- Mobile-friendly layout using CSS Grid and Flexbox
+
+- **Multi-page site:** Home, About, Services, Products, Reviews and Contact pages with shared navigation
+- **Shopping cart:** add products, change quantities and see the running total
+- **WhatsApp ordering:** sends an itemized order message with prices to the pharmacy in one click
+- **Customer reviews:** submit a name, star rating and comment, with an average rating shown at the top
+- **Saved reviews:** reviews stay after a page refresh using the browser's `localStorage`
+- **Input safety:** review text is added as plain text, so typed code can't run on the page
 
 ## Built with
+
 - HTML5
-- CSS3 (Grid, Flexbox, custom properties)
-- JavaScript (no frameworks)
-- localStorage and the WhatsApp click-to-chat link
-- GitHub Pages for hosting
+- CSS3
+- JavaScript (vanilla, no frameworks)
 
 ## What I learned
-- Structuring a multi-page site and reusing the same header and footer
-- Responsive layouts with CSS Grid
-- DOM manipulation, event listeners and debugging with the browser Console
-- Saving and loading data with localStorage
-- Publishing a site with Git and GitHub Pages
+
+- Finding and changing page elements with the DOM (`getElementById`, `createElement`, `appendChild`)
+- Handling events like form submits and button clicks
+- Saving and loading data with `localStorage` and `JSON`
+- Working with arrays using `map`, `filter` and `reduce`
+- Debugging real errors with the browser console, including fixing a `null` error caused by code running on pages that didn't have the element
+
+## Project structure
+
+```
+index.html
+about.html
+services.html
+product.html
+reviews.html
+contact.html
+css/style.css
+js/main.js
+```
 
 ## Notes
-- Product prices are sample prices for demonstration.
-- Orders are sent by WhatsApp. There is no online payment.
-- I used AI coding assistants while learning, and I reviewed and tested the code myself.
+
+- Reviews are stored in each visitor's own browser, so they are not shared between visitors. A real version would need a backend and database.
+- The sample review on the reviews page is for demonstration only.
 
 ## Author
 Chernor Bah, web developer in training, Freetown, Sierra Leone
