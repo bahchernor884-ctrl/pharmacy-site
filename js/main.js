@@ -1,3 +1,110 @@
+const reviewForm = document.getElementById("review-form");
+const reviewsList = document.getElementById("reviews-list");
+const averageRating = document.getElementById("average-rating");
+
+function showReview(name, text, rating) {
+  const review = document.createElement("div");
+  review.classList.add("review");
+
+  const nameTag = document.createElement("strong");
+  nameTag.textContent = name;
+  review.appendChild(nameTag);
+
+  if (rating > 0) {
+    const starsTag = document.createElement("div");
+    starsTag.classList.add("review-stars");
+    starsTag.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+    review.appendChild(starsTag);
+  }
+
+  const textTag = document.createElement("p");
+  textTag.textContent = text;
+  review.appendChild(textTag);
+
+  reviewsList.prepend(review);
+}
+
+function updateAverage(reviews) {
+  const rated = reviews.filter(function (item) {
+    return item.rating > 0;
+  });
+
+  if (rated.length === 0) {
+    averageRating.textContent = "";
+    return;
+  }
+
+  const total = rated.reduce(function (sum, item) {
+    return sum + item.rating;
+  }, 0);
+
+  averageRating.textContent =
+    "Average rating: " + (total / rated.length).toFixed(1) + " / 5 (" + rated.length + " reviews)";
+}
+
+if (reviewForm) {
+  let savedReviews = JSON.parse(localStorage.getItem("cityStarsReviews")) || [];
+
+  savedReviews.forEach(function (item) {
+    showReview(item.name, item.text, item.rating || 0);
+  });
+  updateAverage(savedReviews);
+
+  let selectedRating = 0;
+  const starRating = document.getElementById("star-input");
+  const stars = starRating.querySelectorAll("span");
+
+  starRating.addEventListener("click", function (event) {
+    if (event.target.dataset.value) {
+      selectedRating = Number(event.target.dataset.value);
+
+      stars.forEach(function (star) {
+        star.classList.toggle("active", Number(star.dataset.value) <= selectedRating);
+      });
+    }
+  });
+
+  reviewForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("reviewer-name").value.trim();
+    const text = document.getElementById("review-text").value.trim();
+
+    if (name === "" || text === "") {
+      return;
+    }
+
+    if (selectedRating === 0) {
+      alert("Please choose a star rating.");
+      return;
+    }
+
+    showReview(name, text, selectedRating);
+
+    savedReviews.push({ name: name, text: text, rating: selectedRating });
+    localStorage.setItem("cityStarsReviews", JSON.stringify(savedReviews));
+    updateAverage(savedReviews);
+
+    selectedRating = 0;
+    stars.forEach(function (star) {
+      star.classList.remove("active");
+    });
+    reviewForm.reset();
+  });
+}
+
+const clearButton = document.getElementById("clear-reviews");
+if (clearButton) {
+  clearButton.addEventListener("click", function () {
+    if (confirm("Are you sure you want to clear all reviews?")) {
+      localStorage.removeItem("cityStarsReviews");
+      savedReviews = [];
+      reviewsList.innerHTML = "";
+      updateAverage(savedReviews);
+    }
+  });
+}
+
 const searchBox = document.getElementById("search");
 const productCards = document.querySelectorAll("#product-list .product-card");
 const cartItemsList = document.getElementById("cart-items");
@@ -100,6 +207,7 @@ function showCart() {
 }
 
 // Send an itemized order message to the pharmacy on WhatsApp.
+if (whatsappOrderButton) {
 whatsappOrderButton.addEventListener("click", function () {
     const orderLines = cart.map(function (cartItem) {
         const lineTotal = cartItem.price * cartItem.quantity;
@@ -119,3 +227,5 @@ whatsappOrderButton.addEventListener("click", function () {
 });
 
 showCart();
+
+}

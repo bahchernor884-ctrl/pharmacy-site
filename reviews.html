@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews | City Stars Pharmarcy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+</head>
+<body>
+    <header class="site-header">
+      <a class="brand" href="index.html">City Stars <span>Pharmacy</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="product.html">Products</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a class="nav-contact" href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+        <section class="reviews">
+            <h2>Customers Reviews</h2>
+            <p class="reviews-note">Reviews shown here are sample for demonstration purposes only.</p>
+
+              <p id="average-rating" class="average-rating"></p>
+              <button type="button" id="clear-reviews">Clear all reviews</button>
+            <form id="review-form">
+                <input type="text" id="reviewer-name" placeholder="Your Name" required>
+                <textarea id="review-text" placeholder="Write your review here..." required></textarea>
+                  
+                <div class="star-input" id="star-input" placeholder="Rate your experience (1-5 stars)">
+                    <span  data-value="1">&#9733;</span>
+                    <span  data-value="2">&#9733;</span>
+                    <span  data-value="3">&#9733;</span>
+                    <span  data-value="4">&#9733;</span>
+                    <span  data-value="5">&#9733;</span>
+                </div>
+                <button type="submit">Submit Review</button>
+            </form>
+
+            <div id="reviews-list">
+                <div class="review">
+                    <strong>Sample reviewer</strong>
+                    <p>This is a sample review for demonstration purposes.</p>
+                    </div>
+                </div>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>
